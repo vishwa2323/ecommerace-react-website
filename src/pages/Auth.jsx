@@ -1,12 +1,13 @@
 import { useState, useContext } from 'react'
 import {useForm} from 'react-hook-form'
-import { AuthContext } from '../context/AuthContext'
+import { AuthContext,useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 export default function Auth(){
     const [mode,setMode]=useState("signup")
     const[error,setError]=useState(null)
     const {register,handleSubmit,formState:{errors}}=useForm()
-    const {signup,user,logout,login}=useContext(AuthContext)
+    // const {signup,login}=useContext(AuthContext);
+    const {signup,login}=useAuth()    // we can use the useAuth hook to get the signup and login functions from the AuthContext instead of using the useContext hook directly in this component
     const navigate=useNavigate()
     function onSubmit(data){
         setError(null);// we reset the error state before trying to signup or login to clear any previous errors    
@@ -16,7 +17,7 @@ export default function Auth(){
         else{
             result=login(data.email,data.password);
         }
-        console.log(result)
+        
         if(!result.success){
             setError(result.error)
         }else{
@@ -27,8 +28,8 @@ export default function Auth(){
         <div className="page">
             <div className="container">
                 <div className="auth-container">
-                    {user && <p>user logged in : {user.email}</p>}
-                    <button className='btn btn-primary' onClick={()=>logout()}>logout</button>
+                    {/* {user && <p>user logged in : {user.email}</p>}
+                    <button className='btn btn-primary' onClick={()=>logout()}>logout</button> */}// we can remove this code because we already have the logout button in the navbar and we can see the user email in the navbar as well
                     <h1 className="page-title">{mode==="signup"?"Sign up":"Login"}</h1>
                     <form action="" className="auth-form" onSubmit={handleSubmit(onSubmit)}>
                         {error && <div className="error">{error}</div>}
