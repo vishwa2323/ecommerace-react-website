@@ -9,13 +9,14 @@ import Checkout from './pages/Checkout.jsx'
 import Navbar from './components/Navbar.jsx'
 import AuthProvider from './context/AuthContext.jsx'
 import ProductDetails from './pages/ProductDetails.jsx'
+import CartProvider from './context/CartContext.jsx'
 function App() {
 
 
   return (
     <>
      <AuthProvider>
-
+    <CartProvider>
      
         <div className='app'>
           <Navbar/>
@@ -26,6 +27,7 @@ function App() {
         <Route path="/products/:id" element={<ProductDetails/>}></Route>
       </Routes>
         </div>
+        </CartProvider>
         </AuthProvider>
        
     </>
